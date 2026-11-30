@@ -202,7 +202,6 @@ src/model/electrolytes.js
 src/i18n.js               Spanish + English strings, self-test questions
 src/ui.js                 DOM, playback, views, deep links, window.__sim hook
 src/schematic.js          SVG nephron and hormone-axis diagrams
-src/charts.js             dependency-free SVG charts
 src/styles.css
 tests/model.test.js       physiology, drug signatures and every preset
 tests/i18n.test.js        every string the model can emit exists in both languages
@@ -261,3 +260,8 @@ The tests check every simulation in both arms (finite, bounded values; extremes 
 ## Licence
 
 MIT © 2026 Feras Elhissi. Teaching tool · not for clinical use.
+
+## Changes (November 2026)
+
+- Playback runs at half the previous speed so each step can be followed.
+- The evolution-over-time charts (untreated vs treated curves) were removed. The page's own disease information now sits in their place.
