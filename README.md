@@ -257,6 +257,14 @@ The tests check every simulation in both arms (finite, bounded values; extremes 
 - Deen WM, Robertson CR, Brenner BM. A model of glomerular ultrafiltration in the rat. Am J Physiol. 1972;223:1178–83.
 - Edelman IS, et al. Interrelations between serum sodium concentration, serum osmolarity and total exchangeable sodium, total exchangeable potassium and total body water. J Clin Invest. 1958;37:1236–56.
 
+## References and drawings
+
+Circled numbers in the page open the source of a fact.
+
+- Gupta R et al. Diuretic Resistance in Heart Failure. *Curr Heart Fail Rep*, 2019. https://pmc.ncbi.nlm.nih.gov/articles/PMC6431570/
+
+Drawings are original vector work; no figure was copied or traced. The model and its values did not change with the redesign.
+
 ## Licence
 
 MIT © 2026 Feras Elhissi. Teaching tool · not for clinical use.

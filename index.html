@@ -8,8 +8,24 @@
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%234B3FE0'/%3E%3Cpath d='M50 44 L80 51 L50 58 L20 51 Z' fill='%233DDCB0'/%3E%3Cpath d='M50 57 L80 64 L50 71 L20 64 Z' fill='%23fff' opacity='.8'/%3E%3Cpath d='M50 70 L80 77 L50 84 L20 77 Z' fill='%23fff' opacity='.55'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="src/styles.css">
+<style>
+/* tissue colours for the drawing; the gradients live in this page, just after <body> */
+svg.schem .cortex{fill:#E7A99A;opacity:.28}svg.schem .med-stop{stop-color:#A8483C}
+svg.schem .arteriole{stroke:#D9483B;filter:url(#rel)}
+svg.schem .bowman{fill:#FBEBD8;stroke:#D98F7E;stroke-width:4;filter:url(#rel)}
+svg.schem .glom{fill:#C4483F;opacity:.35}
+svg.schem .tuft{fill:none;stroke:#D9594B;stroke-width:7;stroke-linecap:round;filter:url(#rel)}
+svg.schem .tubule{stroke:#E6A98F;stroke-width:13;filter:url(#rel)}svg.schem .tubule.thin{stroke-width:7}
+svg.schem .tubule.blocked{stroke:#C4685F}
+svg.schem .lum{fill:none;stroke:#FBE9B8;stroke-width:4;stroke-linecap:round}svg.schem .lum.thin{stroke-width:2.4}
+svg.schem .urine{fill:#E3B23A}svg.schem .aqp{fill:#3F72B5;stroke:#1F4472;stroke-width:.6}
+svg.schem .cyst{fill:url(#gCys);stroke:#4F86AE}
+svg.schem .stone{stroke:#5E4620;filter:url(#rel)}
+</style>
 </head>
 <body>
+<!-- tissue colours and light for the drawings -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="gKid" cx="0.36" cy="0.3" r="0.85"><stop offset="0" stop-color="#D98B78"/><stop offset="0.5" stop-color="#B85B4C"/><stop offset="1" stop-color="#7F2622"/></radialGradient><linearGradient id="gPyr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8C2F2B"/><stop offset="1" stop-color="#C0604F"/></linearGradient><radialGradient id="gUri" cx="0.36" cy="0.3" r="0.85"><stop offset="0" stop-color="#FFF1B8"/><stop offset="0.6" stop-color="#F2D266"/><stop offset="1" stop-color="#D9A93A"/></radialGradient><radialGradient id="gGld" cx="0.36" cy="0.3" r="0.85"><stop offset="0" stop-color="#F0BFB3"/><stop offset="0.6" stop-color="#D98F86"/><stop offset="1" stop-color="#A9574F"/></radialGradient><radialGradient id="gAde" cx="0.36" cy="0.3" r="0.85"><stop offset="0" stop-color="#F4C9A0"/><stop offset="0.6" stop-color="#DF9660"/><stop offset="1" stop-color="#A85A2C"/></radialGradient><radialGradient id="gBrn" cx="0.36" cy="0.3" r="0.85"><stop offset="0" stop-color="#F3CFC2"/><stop offset="0.6" stop-color="#DDA797"/><stop offset="1" stop-color="#A96E60"/></radialGradient><linearGradient id="gCrd" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#D9B98A"/><stop offset="0.35" stop-color="#FBEED2"/><stop offset="0.7" stop-color="#EBD0A0"/><stop offset="1" stop-color="#B88F5C"/></linearGradient><radialGradient id="gBon" cx="0.36" cy="0.3" r="0.85"><stop offset="0" stop-color="#FFFBEF"/><stop offset="0.6" stop-color="#EBDDBB"/><stop offset="1" stop-color="#B49C6A"/></radialGradient><radialGradient id="gLng" cx="0.36" cy="0.3" r="0.85"><stop offset="0" stop-color="#F9D3CC"/><stop offset="0.6" stop-color="#E79F98"/><stop offset="1" stop-color="#B5625D"/></radialGradient><radialGradient id="gCys" cx="0.36" cy="0.3" r="0.85"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.35" stop-color="#D9ECF7"/><stop offset="1" stop-color="#7FB2D6"/></radialGradient><radialGradient id="gCel" cx="0.36" cy="0.3" r="0.85"><stop offset="0" stop-color="#FCE9E0"/><stop offset="0.7" stop-color="#F2CDBE"/><stop offset="1" stop-color="#DBA493"/></radialGradient><radialGradient id="gNuc" cx="0.36" cy="0.3" r="0.85"><stop offset="0" stop-color="#A88CCB"/><stop offset="0.6" stop-color="#7A58A8"/><stop offset="1" stop-color="#4C2F78"/></radialGradient><radialGradient id="gPrB" cx="0.36" cy="0.3" r="0.85"><stop offset="0" stop-color="#C6DBF5"/><stop offset="0.55" stop-color="#6E9AD4"/><stop offset="1" stop-color="#2F5F96"/></radialGradient><radialGradient id="gPrR" cx="0.36" cy="0.3" r="0.85"><stop offset="0" stop-color="#F9C6BD"/><stop offset="0.55" stop-color="#D9655A"/><stop offset="1" stop-color="#8C2F2B"/></radialGradient><radialGradient id="gTes" cx="0.36" cy="0.3" r="0.85"><stop offset="0" stop-color="#F6E7D6"/><stop offset="0.6" stop-color="#DDBE9F"/><stop offset="1" stop-color="#A37E5C"/></radialGradient><radialGradient id="gTum" cx="0.36" cy="0.3" r="0.85"><stop offset="0" stop-color="#F7E2A0"/><stop offset="0.55" stop-color="#DDB04A"/><stop offset="1" stop-color="#96691C"/></radialGradient><radialGradient id="gRbc" cx="0.5" cy="0.5" r="0.55"><stop offset="0" stop-color="#C94A3D"/><stop offset="0.45" stop-color="#D9594B"/><stop offset="0.8" stop-color="#C4483F"/><stop offset="1" stop-color="#8C2F2B"/></radialGradient><radialGradient id="gSkn" cx="0.36" cy="0.3" r="0.85"><stop offset="0" stop-color="#F6D9C4"/><stop offset="0.6" stop-color="#E8BE9F"/><stop offset="1" stop-color="#BD8763"/></radialGradient><linearGradient id="gArt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8C2F2B"/><stop offset="0.35" stop-color="#E2685C"/><stop offset="0.6" stop-color="#D9483B"/><stop offset="1" stop-color="#7F2622"/></linearGradient><linearGradient id="gVei" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2B5288"/><stop offset="0.35" stop-color="#7DA7DC"/><stop offset="0.6" stop-color="#3F72B5"/><stop offset="1" stop-color="#234574"/></linearGradient><filter id="rel" filterUnits="userSpaceOnUse" x="-400" y="-400" width="1800" height="1600" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="2.2" result="b"/><feDiffuseLighting in="b" surfaceScale="3" diffuseConstant="1.12" lighting-color="#fff" result="d"><feDistantLight azimuth="235" elevation="58"/></feDiffuseLighting><feComposite in="SourceGraphic" in2="d" operator="arithmetic" k1="1.08" k2="0" k3="0" k4="0" result="l"/><feSpecularLighting in="b" surfaceScale="3" specularConstant="0.32" specularExponent="22" lighting-color="#fff" result="s"><feDistantLight azimuth="235" elevation="52"/></feSpecularLighting><feComposite in="s" in2="SourceAlpha" operator="in" result="t"/><feMerge><feMergeNode in="l"/><feMergeNode in="t"/></feMerge></filter><filter id="relB" filterUnits="userSpaceOnUse" x="-400" y="-400" width="1800" height="1600" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="5" result="b"/><feDiffuseLighting in="b" surfaceScale="5" diffuseConstant="1.12" lighting-color="#fff" result="d"><feDistantLight azimuth="235" elevation="58"/></feDiffuseLighting><feComposite in="SourceGraphic" in2="d" operator="arithmetic" k1="1.08" k2="0" k3="0" k4="0" result="l"/><feSpecularLighting in="b" surfaceScale="5" specularConstant="0.28" specularExponent="22" lighting-color="#fff" result="s"><feDistantLight azimuth="235" elevation="52"/></feSpecularLighting><feComposite in="s" in2="SourceAlpha" operator="in" result="t"/><feMerge><feMergeNode in="l"/><feMergeNode in="t"/></feMerge></filter></defs></svg>
   <a class="skip" href="#main" data-i18n="ui.skip">Ir al contenido</a>
   <header class="top">
     <div class="brand">
@@ -27,5 +43,54 @@
   </main>
   <footer class="foot"><span id="footer">Herramienta docente · no apta para uso clínico</span></footer>
   <script type="module" src="src/ui.js"></script>
+<!-- Simulario citations v1 (shared/citations) -->
+<style>
+.cit,.citrow,.citpop,.citlist{color-scheme:light dark}
+.cit{all:unset;box-sizing:border-box;position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:17px;height:17px;padding:0 4px;margin:0 1px 0 3px;border-radius:999px;border:1.5px solid light-dark(#4B3FE0,#A9A1FF);color:light-dark(#3127B8,#C9C4FF);background:light-dark(#fff,#1C1F3D);font:600 10.5px/1 "JetBrains Mono",ui-monospace,monospace;vertical-align:super;cursor:pointer}
+.cit::after{content:"";position:absolute;inset:-9px -5px}
+.cit:hover,.cit[aria-expanded=true]{background:#4B3FE0;border-color:#4B3FE0;color:#fff}
+.cit:focus-visible{outline:3px solid light-dark(#4B3FE0,#A9A1FF);outline-offset:2px}
+.citrow{font-size:13px;line-height:1.5;margin:8px 0 0;color:light-dark(#5A5F7A,#A9AECB)}
+.citpop{position:fixed;z-index:9999;width:min(340px,calc(100vw - 24px));box-sizing:border-box;padding:16px 18px;border-radius:16px;background:light-dark(#fff,#1C1F3D);color:light-dark(#12142B,#F1F2FA);border:1px solid light-dark(#E1E3EE,#3A3E63);box-shadow:0 12px 36px rgba(18,20,43,.24);font:400 14px/1.5 Inter,system-ui,sans-serif;text-align:left}
+.citpop p{margin:0 0 8px}.citpop .k{font-weight:600;font-size:12px;color:light-dark(#5A5F7A,#A9AECB);margin:0 0 2px}
+.citpop a,.citlist a{color:light-dark(#3127B8,#C9C4FF);font-weight:600;overflow-wrap:anywhere}
+.citpop button{all:unset;position:absolute;top:4px;right:4px;width:36px;height:36px;text-align:center;font-size:20px;line-height:36px;cursor:pointer;border-radius:10px}.citpop button:focus-visible{outline:3px solid light-dark(#4B3FE0,#A9A1FF)}
+.citlist{padding:clamp(24px,4vw,48px) max(5vw,16px)}.citlist>div{max-width:1240px;margin:0 auto}
+.citlist h2{font-family:"Space Grotesk",system-ui,sans-serif;font-size:24px;margin:0 0 6px}.citlist ol{margin:12px 0 0;padding:0 0 0 28px;max-width:82ch}.citlist li{margin:0 0 10px;padding-left:4px;font-size:15px;line-height:1.5;scroll-margin-top:80px}
+</style>
+<script>
+function simularioCitations({sources,marks}){
+ const T={es:{h:'Bibliografía',i:'Toca un número del texto o del dibujo para ver de dónde sale.',s:'Fuente',w:'Qué respalda',o:'Abrir la fuente',c:'Cerrar'},en:{h:'References',i:'Tap a number in the text or drawing to see where it comes from.',s:'Source',w:'What it supports',o:'Open the source',c:'Close'}};
+ const lg=()=>(document.documentElement.dataset.l||document.documentElement.lang||'es').slice(0,2)==='en'?'en':'es',by=v=>typeof v==='string'?v:v[lg()];
+ let pop=null,from=null;
+ const close=f=>{if(!pop)return;pop.remove();pop=null;if(from){from.setAttribute('aria-expanded','false');if(f)from.focus();}from=null;};
+ const open=b=>{const same=b===from;close();if(same)return;const m=marks[+b.dataset.m],s=sources[m.n-1],t=T[lg()];from=b;b.setAttribute('aria-expanded','true');
+  pop=document.createElement('div');pop.className='citpop';pop.setAttribute('role','dialog');pop.setAttribute('aria-label',t.s+' '+m.n);
+  pop.innerHTML=`<button type="button" aria-label="${t.c}">×</button><p class="k">${t.s} ${m.n}</p><p style="padding-right:20px">${s.t}</p>${m.note?`<p class="k">${t.w}</p><p>${by(m.note)}</p>`:''}<a href="${s.u}" target="_blank" rel="noopener">${t.o} ↗</a>`;
+  document.body.append(pop);const r=b.getBoundingClientRect(),w=pop.offsetWidth,h=pop.offsetHeight;
+  pop.style.left=Math.max(12,Math.min(innerWidth-w-12,r.left+r.width/2-w/2))+'px';pop.style.top=(r.bottom+8+h<innerHeight?r.bottom+8:Math.max(12,r.top-h-8))+'px';pop.querySelector('button').onclick=()=>close(true);pop.querySelector('button').focus({preventScroll:true});};
+ addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.cit');if(b){e.preventDefault();e.stopPropagation();open(b);}else if(pop&&!pop.contains(e.target))close();},true);
+ addEventListener('keydown',e=>{if(e.key==='Escape')close(true);});addEventListener('scroll',()=>close(),{passive:true});
+ const btn=(m,i)=>{const b=document.createElement('button');b.type='button';b.className='cit';b.dataset.m=i;b.textContent=m.n;b.setAttribute('aria-expanded','false');b.setAttribute('aria-label',T[lg()].s+' '+m.n);return b;};
+ const place=()=>{marks.forEach((m,i)=>{const at=by(m.after||''),root=document.querySelector(by(m.in));if(!root)return;const old=document.querySelector(`.cit[data-m="${i}"]`);
+   if(old&&old.isConnected&&old.dataset.l===lg())return;if(old)(old.closest('.citrow')||old).remove();
+   const b=btn(m,i);b.dataset.l=lg();
+   if(m.row){const p=document.createElement('p');p.className='citrow';p.append(by(m.row)+' ',b);root.append(p);return;}
+   const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const k=n.data.indexOf(at);if(k<0||n.parentElement.closest('button,svg,script,style,.cit'))continue;n.splitText(k+at.length);n.parentNode.insertBefore(b,n.nextSibling);break;}});};
+ const list=document.createElement('section');list.className='citlist';list.id='bibliografia';
+ const draw=()=>{const t=T[lg()];list.innerHTML=`<div><h2>${t.h}</h2><p style="margin:0">${t.i}</p><ol>${sources.map(s=>`<li>${s.t} <a href="${s.u}" target="_blank" rel="noopener">${t.o} ↗</a></li>`).join('')}</ol></div>`;};
+ const f=document.querySelector('footer');f?f.before(list):document.body.append(list);
+ let q=0;const go=()=>{if(q)return;q=setTimeout(()=>{q=0;place();},120);};
+ draw();place();new MutationObserver(()=>{close();draw();go();}).observe(document.documentElement,{attributes:true,attributeFilter:['lang','data-l']});
+ new MutationObserver(go).observe(document.body,{childList:true,subtree:true}); // these pages redraw whole panels
+}
+</script>
+<!-- /Simulario citations -->
+<script>
+simularioCitations({sources:[
+ {t:"Gupta R et al. Diuretic Resistance in Heart Failure. <i>Curr Heart Fail Rep</i>, 2019.",u:"https://pmc.ncbi.nlm.nih.gov/articles/PMC6431570/"}],
+marks:[
+ {n:1,in:":has(> .schem-host)",row:{es:"Diuréticos del asa",en:"Loop diuretics"},note:{es:"Casi toda la diuresis ocurre en las primeras horas tras la dosis. El sodio en orina sirve para ver si el paciente responde.",en:"Almost all diuresis happens in the first hours after the dose. Urine sodium helps show whether the patient responds."}}]});
+</script>
 </body>
 </html>

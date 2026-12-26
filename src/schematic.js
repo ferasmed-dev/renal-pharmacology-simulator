@@ -52,7 +52,7 @@ function nephron(d, T, lang) {
   parts.push(`<path class="arteriole eff" d="M50 84 C36 94 24 104 4 108" stroke-width="${effW.toFixed(1)}"/>`);
   parts.push(`<text class="lab small" x="6" y="31">${esc(N.aff)}</text><text class="lab small" x="6" y="126">${esc(N.eff)}</text>`);
   if (d.focus === 'glomerulus') parts.push(`<circle class="focus-ring" cx="78" cy="72" r="44"/>`);
-  parts.push(`<circle class="bowman" cx="78" cy="72" r="34"/><circle class="glom" cx="76" cy="72" r="22"/>`);
+  parts.push(`<circle class="bowman" cx="78" cy="72" r="34"/><circle class="glom" cx="76" cy="72" r="24"/><path class="tuft" d="M50 62C58 48 68 78 74 62S90 48 96 62M52 76C60 64 68 88 77 74S94 70 97 78M58 88C66 80 74 96 82 87S92 84 94 88"/>`);
   if (d.proteinuria) {
     const n = Math.round(clamp(d.proteinuria, 0, 1) * 9);
     for (let i = 0; i < n; i++) parts.push(`<circle class="protein" cx="${(104 + i * 9).toFixed(0)}" cy="${(70 + (i % 2) * 5).toFixed(0)}" r="2.3"/>`);
@@ -67,8 +67,9 @@ function nephron(d, T, lang) {
   const cd = 'M382 40 L382 300';
   const segCls = (k) => (b[{ pct: 'osm', loop: 'loop', dct: 'thz', cd: 'enac' }[k]] || (k === 'pct' && (b.ca || b.sglt2)) || (k === 'cd' && (b.mr || b.v2)) ? 'tubule blocked' : 'tubule');
   parts.push(`<path class="${segCls('pct')}" d="${pct}"/><path class="tubule thin" d="${thin}"/><path class="${segCls('loop')}" d="${loopP}"/><path class="${segCls('dct')}" d="${dct}"/>`);
+  parts.push(`<path class="lum" d="${pct}"/><path class="lum thin" d="${thin}"/><path class="lum" d="${loopP}"/><path class="lum" d="${dct}"/>`);
   if (d.focus === 'collecting') parts.push(`<rect class="focus-ring" x="364" y="30" width="36" height="280" rx="18"/>`);
-  parts.push(`<path class="${segCls('cd')}" d="${cd}"/>`);
+  parts.push(`<path class="${segCls('cd')}" d="${cd}"/><path class="lum" d="${cd}"/>`);
   // macula densa contact
   parts.push(`<path class="md" d="M212 120 C190 126 140 120 112 100"/><circle class="md-dot" cx="212" cy="122" r="4"/><text class="lab small" x="220" y="136">${esc(N.md)}</text>`);
   // reabsorption arrows, scaled to the fraction of filtered Na⁺ each segment reclaims
